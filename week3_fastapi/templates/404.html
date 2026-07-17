@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm text-center p-4 p-lg-5">
+            <div class="display-1 text-primary fw-bold">{{ status_code }}</div>
+            <h3 class="mt-2">Page Not Available</h3>
+            <p class="text-muted mb-4">{{ detail }}</p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a href="/" class="btn btn-primary"><i class="bi bi-house-door-fill me-2"></i>Go Home</a>
+                <a href="/predict" class="btn btn-outline-primary"><i class="bi bi-calculator-fill me-2"></i>Open Prediction</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

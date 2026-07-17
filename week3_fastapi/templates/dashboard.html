@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <h2 class="mb-0"><i class="bi bi-speedometer2 me-2"></i>Dashboard</h2>
+    <a href="/predict" class="btn btn-primary"><i class="bi bi-lightning-charge-fill me-2"></i>Go to Prediction</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-4">
+        <div class="card chart-card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">Energy Consumption by Hour</div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', path='energy_by_hour.png') }}" class="img-fluid rounded" alt="Energy by Hour" />
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card chart-card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">Average Energy by Load Type</div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', path='energy_by_loadtype.png') }}" class="img-fluid rounded" alt="Energy by Load Type" />
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card chart-card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">Correlation Heatmap</div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', path='correlation_heatmap.png') }}" class="img-fluid rounded" alt="Correlation Heatmap" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-clipboard-data-fill me-2"></i>Project Summary</h5>
+                <p class="text-muted mb-0">
+                    Machine learning web application for estimating steel industry electricity usage from engineered process variables,
+                    temporal signals, and load indicators.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-database-fill me-2"></i>Dataset Information</h5>
+                <table class="table table-sm align-middle mb-0">
+                    <tbody>
+                        <tr><th scope="row">Source</th><td>{{ dataset_stats.source }}</td></tr>
+                        <tr><th scope="row">Rows</th><td>{{ dataset_stats.rows }}</td></tr>
+                        <tr><th scope="row">Columns</th><td>{{ dataset_stats.columns }}</td></tr>
+                        <tr><th scope="row">Target</th><td>{{ dataset_stats.target_column }}</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-diagram-3-fill me-2"></i>Model Information</h5>
+                <table class="table table-sm align-middle mb-0">
+                    <tbody>
+                        <tr><th scope="row">Model Used</th><td>{{ model_info.model_name }}</td></tr>
+                        <tr><th scope="row">Preprocessing</th><td>{{ model_info.preprocessing }}</td></tr>
+                        <tr><th scope="row">PCA</th><td>{{ model_info.pca_variance }}</td></tr>
+                        <tr><th scope="row">Target</th><td>{{ model_info.target }}</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

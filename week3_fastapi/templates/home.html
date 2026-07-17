@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section mb-4 mb-lg-5">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+            <div class="hero-card p-4 p-lg-5">
+                <h1 class="display-6 fw-bold mb-3">Steel Industry Energy Consumption Prediction Dashboard</h1>
+                <p class="lead mb-4">
+                    Predict <strong>Usage_kWh</strong> using a production-ready machine learning pipeline that includes
+                    StandardScaler, PCA (95% variance), and Random Forest Regressor.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary btn-lg" href="/predict">
+                        <i class="bi bi-calculator-fill me-2"></i>Run Prediction
+                    </a>
+                    <a class="btn btn-outline-primary btn-lg" href="/dashboard">
+                        <i class="bi bi-bar-chart-fill me-2"></i>View Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 stat-card h-100">
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-semibold mb-3"><i class="bi bi-info-circle-fill me-2"></i>Quick Facts</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><strong>Dataset:</strong> UCI Steel Industry Energy Consumption</li>
+                        <li class="mb-2"><strong>Target:</strong> Usage_kWh</li>
+                        <li class="mb-2"><strong>Model:</strong> RandomForestRegressor</li>
+                        <li class="mb-2"><strong>PCA:</strong> 95% variance retained</li>
+                        <li><strong>Deployment:</strong> FastAPI + Jinja2</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4">
+    <div class="row g-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-cpu-fill feature-icon"></i>
+                    <h5 class="mt-3">ML Pipeline</h5>
+                    <p class="mb-0 text-muted">Single artifact inference from model.joblib for consistent preprocessing and predictions.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-graph-up-arrow feature-icon"></i>
+                    <h5 class="mt-3">EDA Dashboard</h5>
+                    <p class="mb-0 text-muted">Explore hourly usage, load-type trends, and feature correlations in one place.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-ui-checks-grid feature-icon"></i>
+                    <h5 class="mt-3">Smart Inputs</h5>
+                    <p class="mb-0 text-muted">Dynamic forms with numeric fields, dropdowns, and checkboxes matched to training features.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-shield-check feature-icon"></i>
+                    <h5 class="mt-3">Validation</h5>
+                    <p class="mb-0 text-muted">Built-in request validation and graceful error handling for safe, reliable predictions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <h4 class="mb-3">About</h4>
+        <p class="mb-0 text-muted">
+            This application is developed as Part 2 of an internship assignment. It operationalizes a trained regression pipeline
+            to estimate steel industry energy consumption from engineered process and temporal features.
+        </p>
+    </div>
+</section>
+{% endblock %}

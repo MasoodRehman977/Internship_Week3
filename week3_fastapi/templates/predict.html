@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <h2 class="mb-0"><i class="bi bi-calculator me-2"></i>Prediction</h2>
+    <span class="badge rounded-pill text-bg-light border">Target: Usage_kWh</span>
+</div>
+
+{% if success %}
+<div class="alert alert-success d-flex align-items-center" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <div>{{ success }}</div>
+</div>
+{% endif %}
+
+{% if error %}
+<div class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    <div>{{ error }}</div>
+</div>
+{% endif %}
+
+{% if prediction is not none %}
+<div class="alert alert-primary border-0 shadow-sm" role="alert">
+    <h5 class="alert-heading mb-1"><i class="bi bi-lightning-charge-fill me-2"></i>Predicted Energy Consumption</h5>
+    <p class="display-6 mb-0 fw-bold">{{ prediction }} kWh</p>
+</div>
+{% endif %}
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">Input Features</div>
+    <div class="card-body">
+        <form action="/predict" method="post" class="row g-3">
+            {% for field in input_fields %}
+            <div class="col-md-6 col-xl-4">
+                {% if field.type == 'checkbox' %}
+                <div class="form-check form-switch mt-4 pt-2">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        id="{{ field.name }}"
+                        name="{{ field.name }}"
+                        value="1"
+                        {% if submitted_values.get(field.name, '') in ['1', 'true', 'True', 'on'] %}checked{% endif %}
+                    />
+                    <label class="form-check-label" for="{{ field.name }}">{{ field.label }}</label>
+                </div>
+                {% elif field.type == 'dropdown' %}
+                <label class="form-label" for="{{ field.name }}">{{ field.label }}</label>
+                <select class="form-select" id="{{ field.name }}" name="{{ field.name }}" required>
+                    <option value="" disabled {% if not submitted_values.get(field.name) %}selected{% endif %}>Select</option>
+                    {% for option in field.options %}
+                    <option value="{{ option }}" {% if submitted_values.get(field.name, '') == option|string %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+                {% else %}
+                <label class="form-label" for="{{ field.name }}">{{ field.label }}</label>
+                <input
+                    type="number"
+                    class="form-control"
+                    id="{{ field.name }}"
+                    name="{{ field.name }}"
+                    step="{{ field.step | default('0.01') }}"
+                    {% if field.min is defined %}min="{{ field.min }}"{% endif %}
+                    {% if field.max is defined %}max="{{ field.max }}"{% endif %}
+                    value="{{ submitted_values.get(field.name, '') }}"
+                    required
+                />
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-cpu-fill me-2"></i>Predict
+                </button>
+                <a href="/predict" class="btn btn-outline-secondary btn-lg ms-2">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white fw-semibold"><i class="bi bi-clock-history me-2"></i>Prediction History (Current Session)</div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Timestamp</th>
+                        <th scope="col">Prediction (kWh)</th>
+                        <th scope="col">Hour</th>
+                        <th scope="col">Month</th>
+                        <th scope="col">High Load</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if history %}
+                        {% for row in history %}
+                        <tr>
+                            <td>{{ row.timestamp }}</td>
+                            <td>{{ row.prediction }}</td>
+                            <td>{{ row.hour }}</td>
+                            <td>{{ row.month }}</td>
+                            <td>{{ row.high_load }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">No predictions yet. Submit the form to generate your first prediction.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

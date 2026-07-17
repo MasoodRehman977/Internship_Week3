@@ -1,0 +1,178 @@
+:root {
+    --app-blue: #0d6efd;
+    --app-blue-dark: #0a58ca;
+    --app-gray-50: #f5f7fb;
+    --app-gray-100: #edf1f7;
+    --app-gray-700: #495057;
+    --app-text: #1f2937;
+    --app-white: #ffffff;
+    --app-shadow: 0 8px 24px rgba(13, 110, 253, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #f9fbff 0%, #f1f5fb 100%);
+    color: var(--app-text);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-main {
+    flex: 1 0 auto;
+}
+
+.app-navbar {
+    background: var(--app-white);
+    border-bottom: 1px solid var(--app-gray-100);
+    box-shadow: 0 2px 12px rgba(17, 24, 39, 0.05);
+}
+
+.app-navbar .navbar-brand {
+    color: var(--app-blue);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.app-navbar .nav-link {
+    color: var(--app-gray-700);
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+    background-color: #e9f2ff;
+    color: var(--app-blue-dark);
+}
+
+.hero-card {
+    background: radial-gradient(circle at top right, #d7e8ff, #f6faff 58%);
+    border: 1px solid #d8e6ff;
+    border-radius: 16px;
+    box-shadow: var(--app-shadow);
+}
+
+.feature-card,
+.stat-card,
+.chart-card,
+.card {
+    border-radius: 14px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.feature-card:hover,
+.chart-card:hover,
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+    color: var(--app-blue);
+    font-size: 1.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: #e8f1ff;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--app-blue), var(--app-blue-dark));
+    border: none;
+    box-shadow: 0 6px 16px rgba(13, 110, 253, 0.25);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: linear-gradient(135deg, #0b5ed7, #084298);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+    transform: translateY(-1px);
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    color: #334155;
+    font-weight: 600;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 1px solid #d8dee9;
+    min-height: 44px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #8ab4ff;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.form-check-input {
+    width: 2.5em;
+    height: 1.35em;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: var(--app-blue);
+    border-color: var(--app-blue);
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+.app-footer {
+    background-color: var(--app-white);
+    border-top: 1px solid var(--app-gray-100);
+    color: #0f172a;
+}
+
+.chart-card img {
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    background-color: #fafcff;
+}
+
+@media (max-width: 991.98px) {
+    .hero-card {
+        padding: 1.5rem;
+    }
+
+    .display-6 {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .app-navbar .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .btn-lg {
+        width: 100%;
+    }
+}
